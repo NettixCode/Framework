@@ -6,7 +6,7 @@ use Illuminate\Console\Command;
 use Illuminate\Container\Container;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernelContract;
 use Illuminate\Filesystem\Filesystem;
-use Illuminate\Routing\RouteCollection;
+use Illuminate\Routing\AbstractRouteCollection;
 use Illuminate\Support\Facades\Facade;
 use Symfony\Component\Console\Attribute\AsCommand;
 
@@ -36,8 +36,6 @@ class RouteCacheCommand extends Command
 
     /**
      * Create a new route command instance.
-     *
-     * @param  \Illuminate\Filesystem\Filesystem  $files
      */
     public function __construct(Filesystem $files)
     {
@@ -79,7 +77,7 @@ class RouteCacheCommand extends Command
      */
     protected function getFreshApplicationRoutes()
     {
-        return tap($this->getFreshApplication()['router']->getRoutes(), function ($routes) {
+        return tap($this->getFreshApplication()['router']->getRoutes(), function ($routes): void {
             $routes->refreshNameLookups();
             $routes->refreshActionLookups();
         });
@@ -92,7 +90,7 @@ class RouteCacheCommand extends Command
      */
     protected function getFreshApplication()
     {
-        return tap(require $this->laravel->bootstrapPath('app.php'), function ($app) {
+        return tap(require $this->laravel->bootstrapPath('app.php'), function ($app): void {
             $app->make(ConsoleKernelContract::class)->bootstrap();
 
             Facade::clearResolvedInstances();
@@ -105,10 +103,9 @@ class RouteCacheCommand extends Command
     /**
      * Build the route cache file.
      *
-     * @param  \Illuminate\Routing\RouteCollection  $routes
      * @return string
      */
-    protected function buildRouteCacheFile(RouteCollection $routes)
+    protected function buildRouteCacheFile(AbstractRouteCollection $routes)
     {
         $stub = $this->files->get(__DIR__.'/stubs/routes.stub');
 

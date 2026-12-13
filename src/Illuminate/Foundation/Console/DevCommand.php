@@ -45,8 +45,6 @@ class DevCommand extends Command
     /**
      * Execute the console command.
      *
-     * @return int
-     *
      * @throws \Exception
      */
     public function handle(NodePackageManager $packageManager): int
@@ -67,8 +65,6 @@ class DevCommand extends Command
      * Run the dev commands via `@laravel/multiplex`.
      *
      * @param  DevCommandArray[]  $devCommands
-     * @param  NodePackageManager  $packageManager
-     * @return int
      */
     protected function runViaMultiplex(array $devCommands, NodePackageManager $packageManager): int
     {
@@ -89,7 +85,6 @@ class DevCommand extends Command
      * Build the command to run `@laravel/multiplex` with the given dev commands.
      *
      * @param  DevCommandArray[]  $devCommands
-     * @return string
      */
     protected function buildMultiplexCommand(array $devCommands): string
     {
@@ -115,7 +110,7 @@ class DevCommand extends Command
         ])
             ->filter()
             ->keys()
-            ->map(fn ($flag) => "--$flag");
+            ->map(fn ($flag): string => "--$flag");
 
         if ($bufferSize = $this->option('buffer-size') ?? DevCommands::getBufferSize()) {
             $flags->push('--buffer-size='.escapeshellarg($bufferSize));
@@ -142,8 +137,6 @@ class DevCommand extends Command
      * Run the dev commands via `concurrently`.
      *
      * @param  DevCommandArray[]  $devCommands
-     * @param  NodePackageManager  $packageManager
-     * @return int
      */
     protected function runViaConcurrently(array $devCommands, NodePackageManager $packageManager): int
     {
@@ -189,7 +182,6 @@ class DevCommand extends Command
      * Build the command to run `concurrently` with the given dev commands.
      *
      * @param  DevCommandArray[]  $devCommands
-     * @return string
      */
     protected function buildConcurrentlyCommand(array $devCommands): string
     {
