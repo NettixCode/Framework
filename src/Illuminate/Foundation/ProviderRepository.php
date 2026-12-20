@@ -6,6 +6,10 @@ use Exception;
 use Illuminate\Contracts\Foundation\Application as ApplicationContract;
 use Illuminate\Filesystem\Filesystem;
 
+use function count;
+use function dirname;
+use function is_null;
+
 class ProviderRepository
 {
     /**
@@ -32,7 +36,6 @@ class ProviderRepository
     /**
      * Create a new service repository instance.
      *
-     * @param  \Illuminate\Contracts\Foundation\Application  $app
      * @param  string  $manifestPath
      */
     public function __construct(ApplicationContract $app, Filesystem $files, $manifestPath)
