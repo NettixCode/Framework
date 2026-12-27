@@ -46,12 +46,12 @@ class DevListCommand extends Command
         if ($this->option('json') || ! $this->input->isInteractive()) {
             $this->output->writeln(json_encode($devCommands));
 
-            return empty($devCommands) && $this->isFiltering() ? self::FAILURE : self::SUCCESS;
+            return $devCommands === [] && $this->isFiltering() ? self::FAILURE : self::SUCCESS;
         }
 
         $this->newLine();
 
-        if (empty($devCommands)) {
+        if ($devCommands === []) {
             if ($this->isFiltering()) {
                 $this->components->error("Your application doesn't have any dev processes matching the given criteria.");
 
@@ -135,7 +135,7 @@ class DevListCommand extends Command
         if ($this->option('filter')) {
             $commands = array_filter(
                 $commands,
-                fn ($command): bool => str_contains($command['name'], $this->option('filter')) || str_contains($command['command'], $this->option('filter')),
+                fn (array $command): bool => str_contains($command['name'], $this->option('filter')) || str_contains($command['command'], $this->option('filter')),
             );
         }
 
